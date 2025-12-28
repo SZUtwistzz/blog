@@ -1,0 +1,51 @@
+{% extends 'blogs/base.html' %}
+
+{% block content %}
+    <!-- 欢迎头部 -->
+    <div class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center">
+        <h1 class="display-5 fw-bold">分享你的故事</h1>
+        <p class="col-md-8 fs-4 mx-auto text-muted">在这里记录你的想法、代码和生活点滴。</p>
+        {% if user.is_authenticated %}
+            <a class="btn btn-primary btn-lg" href="{% url 'blogs:new_post' %}">开始创作</a>
+        {% else %}
+            <p class="text-secondary">登录后即可发布文章。</p>
+        {% endif %}
+    </div>
+
+    <!-- 文章列表 -->
+    <h3 class="mb-4 pb-2 border-bottom">最新文章</h3>
+
+    {% for post in posts %}
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h2 class="card-title h4">
+                        <a href="{% url 'blogs:post_detail' post.id %}" class="text-dark text-decoration-none hover-link">
+                            {{ post.title }}
+                        </a>
+                    </h2>
+                    {% if user == post.owner %}
+                        <a href="{% url 'blogs:edit_post' post.id %}" class="badge bg-secondary text-decoration-none">编辑</a>
+                    {% endif %}
+                </div>
+                
+                <h6 class="card-subtitle mb-3 text-muted">
+                    <small>📅 {{ post.date_added|date:'Y年m月d日 H:i' }} &nbsp; | &nbsp; 👤 {{ post.owner.username }}</small>
+                </h6>
+                
+                <p class="card-text text-secondary">
+                    {{ post.text|truncatechars:150 }} 
+                    <!-- truncatechars:150 表示只显示前150个字，防止首页太长 -->
+                </p>
+                
+                <!-- 如果你想做一个详情页，可以在这里加链接，暂时留空 -->
+                <!-- <a href="#" class="card-link">阅读全文 &rarr;</a> -->
+            </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-info text-center">
+            还没有人发布过文章，快来做第一个吧！
+        </div>
+    {% endfor %}
+
+{% endblock content %}

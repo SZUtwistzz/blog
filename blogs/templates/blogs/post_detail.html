@@ -1,0 +1,27 @@
+{% extends 'blogs/base.html' %}
+
+{% block content %}
+<div class="card shadow-lg">
+    <div class="card-body p-5">
+        <h1 class="display-4 fw-bold mb-3">{{ post.title }}</h1>
+        <p class="text-muted border-bottom pb-3">
+            由 <strong>{{ post.owner.username }}</strong> 发布于 {{ post.date_added|date:'Y-m-d H:i' }}
+        </p>
+        
+        <div class="card-text fs-5 lh-lg mb-5">
+            {{ post.text|linebreaks }}
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a href="{% url 'blogs:index' %}" class="btn btn-outline-secondary">&larr; 返回首页</a>
+            
+            {% if user == post.owner %}
+            <div>
+                <a href="{% url 'blogs:edit_post' post.id %}" class="btn btn-warning me-2">编辑</a>
+                <a href="{% url 'blogs:delete_post' post.id %}" class="btn btn-danger">删除</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock content %}

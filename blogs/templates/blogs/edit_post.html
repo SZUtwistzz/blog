@@ -1,0 +1,29 @@
+{% extends 'blogs/base.html' %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-warning text-dark">
+        <h4 class="mb-0">✏️ 编辑文章</h4>
+    </div>
+    <div class="card-body">
+        <form action="{% url 'blogs:edit_post' post.id %}" method='post'>
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                {{ form.title.label_tag }}
+                {{ form.title }}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.text.label_tag }}
+                {{ form.text }}
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="{% url 'blogs:index' %}" class="btn btn-secondary me-md-2">放弃修改</a>
+                <button name="submit" class="btn btn-primary px-4">💾 保存更改</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}

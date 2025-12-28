@@ -1,0 +1,59 @@
+{% extends "blogs/base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-lg border-0 rounded-lg">
+            <!-- 卡片头部 -->
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0 fw-bold">🔐 用户登录</h4>
+            </div>
+            
+            <!-- 卡片内容 -->
+            <div class="card-body p-4">
+                <form method="post" action="{% url 'login' %}">
+                    {% csrf_token %}
+                    
+                    <!-- 错误提示区域 -->
+                    {% if form.errors %}
+                        <div class="alert alert-danger d-flex align-items-center" role="alert">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-exclamation-triangle-fill flex-shrink-0 me-2" viewBox="0 0 16 16">
+                                <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                            </svg>
+                            <div>
+                                用户名或密码错误，请重试。
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <!-- 用户名输入框 -->
+                    <div class="form-floating mb-3">
+                        <input type="text" name="username" class="form-control" id="id_username" placeholder="Username" required autofocus>
+                        <label for="id_username">用户名</label>
+                    </div>
+                    
+                    <!-- 密码输入框 -->
+                    <div class="form-floating mb-3">
+                        <input type="password" name="password" class="form-control" id="id_password" placeholder="Password" required>
+                        <label for="id_password">密码</label>
+                    </div>
+
+                    <!-- 登录按钮 -->
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg shadow-sm">立即登录</button>
+                    </div>
+
+                    <!-- 处理重定向 (Next Parameter) -->
+                    <!-- 如果用户是从某个受保护页面被踢过来的，登录后会自动跳回那个页面 -->
+                    <input type="hidden" name="next" value="{{ next }}" />
+                </form>
+            </div>
+            
+            <!-- 卡片底部 -->
+            <div class="card-footer text-center bg-light border-0 py-3">
+                <small class="text-muted">还没有账号？请联系管理员或 <a href="#" class="text-decoration-none">注册账号</a></small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

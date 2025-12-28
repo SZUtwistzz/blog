@@ -1,0 +1,32 @@
+{% extends 'blogs/base.html' %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">📝 发布新文章</h4>
+    </div>
+    <div class="card-body">
+        <form action="{% url 'blogs:new_post' %}" method='post'>
+            {% csrf_token %}
+            
+            <!-- 手动渲染字段以获得更好的控制 -->
+            <div class="mb-3">
+                {{ form.title.label_tag }}
+                {{ form.title }}
+                <div class="form-text text-muted">{{ form.title.errors }}</div>
+            </div>
+            
+            <div class="mb-3">
+                {{ form.text.label_tag }}
+                {{ form.text }}
+                <div class="form-text text-muted">{{ form.text.errors }}</div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="{% url 'blogs:index' %}" class="btn btn-secondary me-md-2">取消</a>
+                <button name="submit" class="btn btn-success px-4">🚀 立即发布</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock content %}
